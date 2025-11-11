@@ -1,11 +1,18 @@
 spring:
   main:
     web-application-type: reactive
-
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: Ov23liTip3s8eVfldwjo
+            client-secret: ef884086719539543e6119c10083b32bb800a24e
+            scope: read:user, user:email
+        provider:
+          github:
+            authorization-uri: https://github.com/login/oauth/authorize
+            token-uri: https://github.com/login/oauth/access_token
+            user-info-uri: https://api.github.com/user
 server:
   port: 8000
-
-logging:
-  level:
-    org.springframework.security: TRACE
-    org.springframework.web.reactive.function.client: TRACE
