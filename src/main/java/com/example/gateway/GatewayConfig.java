@@ -13,9 +13,9 @@ public class GatewayConfig {
         return builder.routes()
                 .route("backendRoutes", r -> r.path("/api/**")
                         .filters(f -> f.stripPrefix(1))
-                        .uri("http://core:8080"))
+                        .uri("http://host.docker.internal:8080"))
                 .route("frontend", r -> r.path("/**")
-                        .uri("http://frontend:80"))
+                        .uri("http://host.docker.internal:3000"))
                 .build();
     }
 }
